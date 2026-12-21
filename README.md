@@ -10,7 +10,7 @@ Apex names and raw OPEN/CLOSED switch states can be difficult to interpret. Reef
 
 Place ReefPing beside your tank or anywhere else you want an aquarium dashboard. You can also **share room stats (temp, CO₂, RH)** from a sensor-equipped panel in the fish room to other ReefPing displays on your local network, without installing sensors in rooms that don't affect the tank. No cloud account, subscription or separate app required.
 
-![ReefPing home page: temperature, pH, salinity, alkalinity, calcium and magnesium dials, an alk dosing tile with hourly bar graph, the tank heater status, and room temperature, CO₂ and humidity along the bottom](docs/images/marketing/7in/home.png)
+![ReefPing home page in the Modern dials style: temperature and pH dials above salinity, alkalinity and calcium dials, with room temperature, CO₂ and humidity along the bottom](docs/images/marketing/7in/home.png)
 
 
 ## Why ReefPing
@@ -94,7 +94,7 @@ Export your ReefPing settings to a file for safekeeping or to make moving a conf
 
 ## Live probes
 
-Large tiles for the readings you watch most, smaller ones for the rest. Each shows its alarm range, which way it's heading and a graphical 24-hour trend. Shown here as dials; bars are available too.
+Large tiles for the readings you watch most, smaller ones for the rest. Each shows its alarm range, which way it's heading and a graphical 24-hour trend. Shown here as Modern dials; LED, bar and rail gauges, and Technical and Classic styles, are available too (see [Make it yours](#make-it-yours)).
 
 Tap any probe for its history, 12 hours to 7 days, with the low, the high and the average.
 
@@ -104,25 +104,29 @@ Tap any probe for its history, 12 hours to 7 days, with the low, the high and th
 
 Put any outlet on a status page. A filled circle is on, a hollow one is off so you can see at a glance if your skimmer is on, and the text says whether the Apex is running it (**auto**) or someone has forced it (**manual**). A forced outlet gets a yellow outline, so a heater left on by hand stands out.
 
-![Wave pumps, energy use, dosing, outlet status tiles and switches on one page](docs/images/marketing/7in/equipment.png)
+![Equipment page in Modern dials: outlet status tiles for the refill pump and fuge light, calcium dosing, Kalk pH dial and the leak and ATO switches](docs/images/marketing/7in/equipment.png)
 
 Outlets can be set for display only, or have a hidden hold-to-control popup for manual override.
 
 **Outlet alarms.** Tick **Use as alarm/warning** on an outlet tile to be told when it is ON or OFF, with a warning or alarm sound, a bell and a red tile. The Apex's own alarm outputs are set up this way automatically. It is a convenience, not an aquarium failsafe.
 
-![Equipment page with the Apex Alarm outlet tile in red with a bell and an Apex Alarm is ON banner](docs/images/marketing/7in/outlet-alarm.png)
+![Equipment page with the Apex Alarm outlet tile in red with a ringing bell icon, and an Apex Alarm is ON banner across the top](docs/images/marketing/7in/outlet-alarm.png)
 
 ![OFF, AUTO and ON choices for the Tank Heater, with Cancel](docs/images/marketing/7in/outlet-hold.png)
 
 ## Feeds and controls
 
-Apex Feeds A-D are easily available and can be renamed something useful rather than just FeedA. Panel shows a live countdown and can make an optional notification sound when the feed is complete.
+Apex Feeds A-D are easily available and can be renamed something useful rather than just FeedA. The panel shows a live countdown and can make an optional notification sound when the feed is complete.
 
-![Control screen with four named feed buttons and outlets with OFF, AUTO and ON switches](docs/images/marketing/7in/control.png)
+Feeds and outlets are separate half-screen popups, opened from the fish and outlet icons at the lower right of any page. The page behind stays visible.
 
-While a feed runs, a strip across the top counts it down on whichever page you're on: **Active Feed: Fish 04:57**. If there's an alarm too, the strip stays red and takes turns between the alarm and the feed.
+![Feed popup over the home page with four named feed buttons: Fish, Coral, Pellets and Auto Feed](docs/images/marketing/7in/feed-sheet.png)
 
-![Control screen during a feed: Active Feed: Fish 04:57 across the top, the countdown on the Fish button and Cancel feed below](docs/images/marketing/7in/feed-running.png)
+![Outlets popup with Return Pump, Skimmer, Tank Heater, Cooling Fan and Refill Pump, each with Off, Auto and On controls and a colour-coded state](docs/images/marketing/7in/outlets-sheet.png)
+
+While a feed runs, the Fish button counts it down and a **Cancel feed** button appears. A strip across the top also counts it down on whichever page you're on: **Active Feed: Fish 04:57**. If there's an alarm too, the strip stays red and takes turns between the alarm and the feed.
+
+![Feed popup during a feed: the Fish button shows its countdown and a Cancel feed button sits beside Done](docs/images/marketing/7in/feed-running.png)
 
 Every command asks **Yes or No** first, and the question closes itself if you walk away.
 
@@ -154,7 +158,7 @@ If you've configured an Apex Feed mode or virtual outlet to manage water changes
 - **EB832:** watts, amps and volts, down to each outlet.
 - **WAV pumps:** speed, temperature and status.
 
-![Alk dosing detail: 24 hourly bars with the total, peak, today, yesterday and daily average](docs/images/marketing/7in/detail-dose.png)
+![Alk Dosing detail popup: 13.5 mL today, 24 hourly dose bars, and today, yesterday and average-day totals](docs/images/marketing/7in/detail-dose.png)
 
 ## Share room stats (temp, CO₂, RH) across displays
 
@@ -171,11 +175,11 @@ CO₂ readings change colour as levels rise. A temperature offset helps account 
 
 ## Make it yours
 
-Five colour themes: Sunset, Ocean, Kelp, Coralline and Mono. Choose dials or bars gauges. Show or hide the 24h graph. Pages can rotate on their own, and the screen can dim when idle or on a schedule, including off overnight. 
+Pick a **screen style** (Modern, Technical or Classic), a **gauge style** (dials, LED, bars or rail) and one of five **colour themes** (Sunset, Ocean, Kelp, Coralline and Mono). Show or hide the 24h graph. Pages can rotate on their own, and the screen can dim when idle or on a schedule, including off overnight.
 
-![The home page in all five colour themes](docs/images/marketing/7in/themes.png)
+![Six looks: Technical dials (Ocean), Modern LED (Kelp), Classic bars (Coralline), Modern rail (Mono), Classic dials (Sunset) and a 4-inch Modern LED screen](docs/images/marketing/7in/themes.png)
 
-![The home page with bar gauges in the Ocean theme](docs/images/marketing/7in/bars.png)
+Top row: Technical dial, Modern LED, Classic bar. Bottom row: Modern rail, Classic dial in the orange Sunset theme, and the 4-inch screen with Modern LED.
 
 ## Choose your screen
 
@@ -192,6 +196,11 @@ The 4.3-inch and 7-inch displays use **identical firmware and code**: both are 8
 <p align="center">
   <img src="docs/images/marketing/7in/home.png" width="61%" alt="Home page on the 7-inch 800×480 display">
   <img src="docs/images/marketing/4in/home.png" width="36.6%" alt="Home page on the 4-inch 480×480 display, with room stats along the top">
+</p>
+
+<p align="center">
+  <img src="docs/images/marketing/4in/grid.png" width="36.6%" alt="4-inch equipment page with wave pump dials, energy, the tank heater, alk dosing, Kalk pH and switches">
+  <img src="docs/images/marketing/4in/detail-dose.png" width="36.6%" alt="4-inch Alk Dosing detail with 24 hourly dose bars and daily totals">
 </p>
 
 ## Enclosures and desk stands
