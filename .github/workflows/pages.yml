@@ -1,0 +1,46 @@
+# Builds the web installer site. Firmware is downloaded from a GitHub Release at deploy time,
+# so binaries are never committed to the repository.
+name: Deploy web installer
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (blank = latest release)
+        required: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_IN: ${{ inputs.tag }}
+        run: |
+          TAG="${TAG_IN:-$(gh release view --json tagName -q .tagName)}"
+          echo "Publishing $TAG"
+          mkdir -p site/fw/4in site/fw/7in dl
+          gh release download "$TAG" -D dl
+          for v in 4in 7in; do
+            for f in bootloader partitions boot_app0; do cp "dl/$v-$f.bin" "site/fw/$v/$f.bin"; done
+            cp dl/Reefping-$v-*.bin "site/fw/$v/app.bin"
+          done
+          cp web/index.html site/
+          for f in web/manifest-*.json; do cp "$f" site/; done
+          sed -i "s/__VERSION__/$TAG/g" site/index.html site/manifest-*.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

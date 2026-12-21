@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReefPing web installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  h2 { margin-top: 0; }
+  .ver { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>ReefPing web installer</h1>
+<p class="ver">Firmware __VERSION__</p>
+<p>Flash a <strong>new</strong> board from your browser. Use Chrome or Edge on Mac, Windows, Linux or ChromeOS (Safari and Firefox do not support Web Serial). Plug the board in with a USB-C data cable first.</p>
+<p>Already running ReefPing? Update over Wi-Fi from the panel's setup page instead. Settings are kept.</p>
+
+<section>
+  <h2>4-inch (Waveshare ESP32-S3-Touch-LCD-4B)</h2>
+  <esp-web-install-button manifest="manifest-4in.json"></esp-web-install-button>
+</section>
+
+<section>
+  <h2>4.3-inch or 7-inch (Waveshare ESP32-S3-Touch-LCD-4.3 / -7)</h2>
+  <p>Use the top (UART) port on the 4.3-inch, or UART1 on the 7-inch.</p>
+  <esp-web-install-button manifest="manifest-7in.json"></esp-web-install-button>
+</section>
+
+<p>If the board is not detected, hold BOOT, tap RESET, then try again. See the <a href="https://github.com/SteveW25561/reefping/blob/main/docs/flashing.md">flashing guide</a>.</p>
+</body>
+</html>
