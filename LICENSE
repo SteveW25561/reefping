@@ -1,4 +1,76 @@
+ReefPing Non-Commercial License
+
 Copyright (c) 2026 Steve Wong. All rights reserved.
 
-Firmware binaries: Provided free for personal, non-commercial use. Redistribution or commercial resale is not permitted.
-3D print files (STL/3MF): Licensed for personal, non-commercial use and remixing with attribution (CC BY-NC 4.0).
+This repository contains ReefPing firmware binaries, 3D-printable enclosure and stand files,
+editable CAD files, documentation, images and the ReefPing name and logo (together, the
+"Materials").
+
+1. PERMITTED USE
+   You may, free of charge and for your own personal, non-commercial use only:
+   a. download the Materials;
+   b. flash the firmware binaries onto boards you own;
+   c. 3D print the enclosure and stand files for yourself; and
+   d. modify and remix the 3D-printable files and editable CAD files (the "3D Files"), and
+      share your modified versions free of charge, for non-commercial use only, provided you:
+      (i) credit ReefPing / Steve Wong as the original source, (ii) state that you changed the
+      files, (iii) license your changes on these same non-commercial terms, and (iv) remove the
+      ReefPing logo and branding from them (see section 2d).
+
+2. PROHIBITED USE
+   Without prior written permission from the copyright holder, you may NOT:
+   a. use the Materials, or anything made from them, for any commercial purpose, including
+      selling, renting, licensing, bundling with a product or service, offering a print, build
+      or flashing service, or any use that is intended for or results in commercial advantage
+      or monetary compensation;
+   b. copy, reproduce, republish, mirror, host or redistribute the firmware binaries,
+      documentation, images or any other Materials, in whole or in part, in original or modified
+      form, except for private copies for your own use and the 3D Files as permitted in section
+      1d;
+   c. copy or imitate the ReefPing firmware, user interface, screen layouts, documentation or
+      images, or create products or works that are derived from them or confusingly similar to
+      them;
+   d. use the ReefPing logo, name, branding or likeness anywhere other than on a ReefPing device
+      you build for yourself (for example, printed on your own enclosure or shown on its
+      screen). This includes any other product, project, print file, listing, website or service,
+      any use that suggests endorsement or affiliation, and the image or likeness of the author
+      (a plain-text credit as required by section 1d is allowed). 3D Files that contain the logo
+      may not be shared or redistributed;
+   e. reverse engineer, decompile or disassemble the firmware binaries, or remove or alter any
+      notices in them, except to the extent a law forbids this restriction; or
+   f. sublicense or transfer these rights.
+
+3. OWNERSHIP
+   The Materials are licensed, not sold. All rights not expressly granted are reserved by the
+   copyright holder. No right is granted by implication or estoppel.
+
+4. TERMINATION
+   Your rights under this license end automatically if you breach it. On termination you must
+   stop using the Materials and delete your copies of them.
+
+5. DISCLAIMER AND ASSUMPTION OF RISK
+   THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND
+   NON-INFRINGEMENT.
+
+   YOU USE THE MATERIALS ENTIRELY AT YOUR OWN RISK. ReefPing connects to and can control live
+   aquarium equipment through a Neptune Apex controller. It is YOUR responsibility to ensure it
+   is set up, configured, used and monitored properly. ReefPing is not a safety device and does
+   not replace the Apex's own alarms, notifications, programming or failsafes, or your own
+   monitoring of your aquarium. Equipment failures, wiring or programming errors, network
+   problems, software defects and incorrect readings can all harm livestock, equipment or
+   property.
+
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM,
+   DAMAGES OR LOSS (INCLUDING LOSS OF LIVESTOCK, EQUIPMENT OR PROPERTY, OR ANY DIRECT,
+   INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES) ARISING FROM OR IN CONNECTION WITH THE
+   MATERIALS OR THEIR USE, WHETHER IN CONTRACT, TORT OR OTHERWISE.
+
+6. THIRD-PARTY MARKS
+   ReefPing is an independent project. It is NOT affiliated with, endorsed by or sponsored by
+   Neptune Systems. "Apex" and "Neptune Systems" are trademarks of Neptune Systems and are used
+   here only to identify compatibility. Waveshare and other product names belong to their
+   owners.
+
+7. CONTACT
+   For commercial or other permissions, contact the copyright holder through this repository.

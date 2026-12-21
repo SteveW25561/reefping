@@ -32,4 +32,4 @@ Each folder has an `editable/` subfolder with the source CAD, if you want to cha
 
 ## Licence
 
-Personal, non-commercial use and remixing with attribution (CC BY-NC 4.0). See [LICENSE](../LICENSE).
+Personal, non-commercial use only. You are welcome to print, modify and remix these files and share your remixes free of charge, with credit to ReefPing / Steve Wong and under the same non-commercial terms. Remove the ReefPing logo from anything you share: the logo may only be used on a ReefPing device you build for yourself. See [LICENSE](../LICENSE).

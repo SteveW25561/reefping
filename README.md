@@ -204,6 +204,31 @@ ReefPing includes **3D-printable enclosures** for wall mounting or desktop place
 
 **These enclosures are splash-risk-reduction designs, not waterproof or water-resistant-rated housings.** They cannot eliminate the risk of water ingress. Position the display away from direct sprays, leaks, salt creep and condensation, and follow appropriate electrical precautions.
 
+## Setup ReefPing
+
+### First boot
+
+1. **Flash the board** for your screen size: [flashing guide](docs/flashing.md) (or use the [web installer](https://steveW25561.github.io/reefping/)).
+2. On first boot ReefPing asks for a Wi-Fi network. Pick the **same network your Apex is on**. ReefPing uses **2.4 GHz networks only**.
+3. Once joined, it searches your network for your Apex. If it finds it, select it.
+   - If it isn't found, enter your Apex's IP address manually.
+4. Enter your Apex login details.
+   - If you skip login, ReefPing shows only temperature, pH, salinity and Trident values (if you have a Trident). There are no controls or feeds until you log in.
+5. The unit saves, restarts, and reconnects to Wi-Fi and your Apex automatically.
+
+### Settings
+
+Press the **settings icon** in the lower left corner.
+
+- **Configure Panels** lets you choose the probes, outlets and switches shown on the ReefPing screen.
+- For advanced settings and a larger workspace, open the ReefPing local configuration webpage, or scan the URL shown on the panel. You set a **PIN code** to access the configuration settings.
+- To log in again, or connect to a different Wi-Fi network or Apex, use the **Wi-Fi and Apex connection** button.
+- A **Factory Reset** deletes your login, settings and Apex credentials. Do this before passing your ReefPing to another person.
+
+### Explore the options
+
+Explore the preferences, themes, colours and widget styles on the panel or the webpage. Most settings can be changed from the panel itself. The webpage adds settings backup and restore, firmware upgrade, advanced probe settings, and detailed alarm and screen-dimming options.
+
 ## Good to know — important limitations
 
 - **Your Apex programming and names stay untouched.** ReefPing cannot change Apex programs or device names. The descriptive names you choose exist only in ReefPing. Its optional, confirmation-protected controls can start or stop Apex feed modes and change supported outlet operating states, but do not edit Apex programming.
@@ -219,7 +244,11 @@ ReefPing includes **3D-printable enclosures** for wall mounting or desktop place
 
 ## Disclaimer
 
-Independent hobby project. Not affiliated with or endorsed by Neptune Systems.
+**Use at your own risk.** ReefPing connects to your Neptune Apex and can control live aquarium equipment (feeds and outlets). It is **your responsibility** to make sure it is set up, used and monitored properly. ReefPing is not a safety device and does not replace your Apex's alarms, notifications, programming or failsafes, or your own monitoring of your aquarium.
+
+ReefPing is an independent project and is **not affiliated with or endorsed by Neptune Systems**. Apex is a trademark of Neptune Systems.
+
+See the full disclaimer in the [LICENSE](LICENSE).
 
 ## Build and flash it
 
@@ -234,4 +263,4 @@ Open an [issue](../../issues) with your screen size, firmware version and Apex s
 
 ## License
 
-See [LICENSE](LICENSE).
+ReefPing is free for **personal, non-commercial use only**. You may remix and share the 3D print files non-commercially with credit. Commercial use, redistributing the firmware or docs, and using the ReefPing logo outside your own ReefPing device are not permitted. See [LICENSE](LICENSE).
