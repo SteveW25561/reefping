@@ -2,6 +2,8 @@
 
 Pick the column set for your screen size. Links are Amazon listings (US / Canada).
 
+**Amazon shopping lists** (all parts in one place): [amazon.com list](https://www.amazon.com/hz/wishlist/ls/3KUSQ8Q1TW0B7?ref_=wl_share) · [amazon.ca list](https://www.amazon.ca/hz/wishlist/ls/1MACTUAEADW4U?ref_=wl_share)
+
 ## 4-inch (square, 480×480)
 
 | Item | Qty | Notes |

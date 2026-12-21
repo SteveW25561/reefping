@@ -261,7 +261,7 @@ See the full disclaimer in the [LICENSE](LICENSE).
 
 ## Build and flash it
 
-1. [**Bill of materials**](bom/BOM.md)
+1. [**Bill of materials**](bom/BOM.md) · Amazon shopping lists: [amazon.com](https://www.amazon.com/hz/wishlist/ls/3KUSQ8Q1TW0B7?ref_=wl_share) · [amazon.ca](https://www.amazon.ca/hz/wishlist/ls/1MACTUAEADW4U?ref_=wl_share)
 2. [**3D prints**](3d-prints/README.md)
 3. [**Build and wiring guide**](docs/build.md) · [wiring details](docs/wiring.md)
 4. [**Flashing guide**](docs/flashing.md): firmware files are on the [Releases](https://github.com/SteveW25561/reefping/releases) page.
