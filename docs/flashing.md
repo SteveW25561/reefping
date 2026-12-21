@@ -1,5 +1,119 @@
-# Flashing & Initial Setup
+# Flashing Guide
 
-1. Download the matching `.bin` firmware for your display from the **Releases** tab.
-2. Flash using ESP Web Tools or `esptool`.
-3. Connect to the ReefPing setup hotspot to enter your Wi-Fi and local Apex details.
+Current release: **RC61** (`v0.9.15`). Download files from the [Releases](../../releases) page.
+
+> Use the files for **your** board. The 4-inch and 7-inch releases have different `bootloader.bin` and `partitions.bin`. Do not mix them.
+
+## Files
+
+| Board | Release tag | Application | Boot files |
+|---|---|---|---|
+| 4-inch (ESP32-S3-Touch-LCD-4B) | `v0.9.15-4b-rc61` | `Reefping-4in-RC61.bin` | `bootloader.bin`, `partitions.bin`, `boot_app0.bin` |
+| 4.3-inch and 7-inch | `v0.9.15-7in-rc61` | `Reefping-7in-RC61.bin` | `bootloader.bin`, `partitions.bin`, `boot_app0.bin` |
+
+SHA-256:
+
+| File | 4-inch | 4.3-/7-inch |
+|---|---|---|
+| `Reefping-*in-RC61.bin` | `e4b0849c3ee10a3d0564ccd46b36ce04e88c60bcf67519920fa1876926bb764e` | `d79967acdd135fe1d712fb1ccb385a7fdeaea8032256dae6b6a10e98eb6d830a` |
+| `bootloader.bin` | `12c9a10fef2d95a3f6d74dc6089fa8fedc51a77a487be834c9207b8c687b8761` | `841b874f41f0561e700fb7c0995cc9ff2102fa759cfdf7e249b749a867362418` |
+| `partitions.bin` | `ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9` | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` |
+| `boot_app0.bin` | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
+
+What they are (ESP32-S3 flash offsets):
+
+| File | Offset | Purpose |
+|---|---|---|
+| `bootloader.bin` | `0x0` | First-stage bootloader |
+| `partitions.bin` | `0x8000` | Flash layout: settings, OTA slots, history cache |
+| `boot_app0.bin` | `0xe000` | Resets the OTA slot pointer so the board boots `ota_0` |
+| `Reefping-*.bin` | `0x10000` | The ReefPing application (second OTA slot is `0x310000`) |
+
+## A. Update an existing ReefPing panel over Wi-Fi (easiest)
+
+1. Open the panel's setup page in a browser (scan the QR code on the panel's Settings screen).
+2. Use **Firmware update** and upload the single matching `Reefping-*in-RC61.bin`.
+3. The panel writes the inactive slot and reboots into it. Settings are kept.
+
+## B. First-time install on a new board (USB)
+
+A new board needs **all four files** written at their offsets. Put the four files for your board in one folder (never mix 4-inch and 4.3-/7-inch files), connect USB-C, then pick one method below. Offsets for every method:
+
+| File | Offset |
+|---|---|
+| `bootloader.bin` | `0x0` |
+| `partitions.bin` | `0x8000` |
+| `boot_app0.bin` | `0xe000` |
+| `Reefping-4in-RC61.bin` or `Reefping-7in-RC61.bin` | `0x10000` |
+
+USB port: 4-inch, either port works. 4.3-inch, use the top (UART) port. 7-inch, use the UART1 port.
+
+If the board is not detected, hold **BOOT**, tap **RESET** (or plug in USB while holding BOOT), then release BOOT and try again.
+
+### Option 1: web browser (no install)
+
+Use Chrome or Edge on Mac, Windows, Linux or ChromeOS. Safari and Firefox do not support Web Serial.
+
+1. Open Espressif's web flasher: <https://espressif.github.io/esptool-js/> (alternative: <https://adafruit.github.io/Adafruit_WebSerial_ESPTool/>).
+2. Click **Connect** and choose the board's serial port.
+3. Add four rows: choose each file and enter its offset from the table above.
+4. Click **Program** and wait for 100% on every file, then press RESET on the board.
+
+### Option 2: command line, Mac / Linux
+
+```bash
+python3 -m pip install esptool
+ls /dev/cu.usbmodem* /dev/cu.usbserial* /dev/cu.wchusbserial* 2>/dev/null   # Mac; Linux: ls /dev/ttyACM* /dev/ttyUSB*
+```
+
+From the folder with your files, replacing `<PORT>`:
+
+**4-inch**
+```bash
+esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 Reefping-4in-RC61.bin
+```
+
+**4.3-inch and 7-inch**
+```bash
+esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 Reefping-7in-RC61.bin
+```
+
+Older esptool versions use the command name `esptool.py`. If flashing fails, drop `--baud 460800`. Success shows `Hash of data verified.` for each region. On Linux you may need `sudo usermod -aG dialout $USER` and a re-login.
+
+### Option 3: command line, Windows (PC)
+
+1. Install [Python](https://www.python.org/downloads/) (tick *Add python to PATH*).
+2. In PowerShell: `python -m pip install esptool`
+3. Plug the board in and find its port in **Device Manager > Ports (COM & LPT)**, for example `COM5`. If no port appears, install the USB-serial driver listed in Waveshare's documentation for your board, and try the other USB-C port or cable.
+4. In the folder with your files:
+
+**4-inch**
+```powershell
+esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 Reefping-4in-RC61.bin
+```
+
+**4.3-inch and 7-inch**
+```powershell
+esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 Reefping-7in-RC61.bin
+```
+
+Windows users who prefer a GUI can use Espressif's **Flash Download Tool** (ESP32-S3, Develop mode): add the four files at the offsets above, select the COM port and click Start.
+
+## C. USB update of a board already running ReefPing (keep settings)
+
+A board that was updated over the air may be booting from its second slot and will ignore a write to `0x10000` alone. Always write `boot_app0.bin` too, and **never** run `erase_flash`:
+
+```bash
+esptool --chip esp32s3 --port <PORT> --baud 115200 write_flash 0xe000 boot_app0.bin 0x10000 Reefping-7in-RC61.bin
+```
+
+(Use `Reefping-4in-RC61.bin` for the 4-inch.)
+
+## First-time setup
+
+After the first boot, follow the on-screen setup: join your Wi-Fi, let the panel find your Apex, and log in (login is optional for live readings, required for controls). Setup can later be done from a browser on the setup page, which is PIN-protected.
+
+## Troubleshooting
+
+- Blank or boot-looping after a flash: you probably used the other board's boot files. Reflash all four files from the correct release.
+- Settings lost: `erase_flash` was used. Re-enter setup or import an exported settings file.
