@@ -21,7 +21,7 @@ Place ReefPing beside your tank or anywhere else you want an aquarium dashboard.
 - **Water changes without surprises.** Prominent maintenance controls, deliberate activation and a full-screen reminder while maintenance is running.
 - **See and hear what needs attention.** Local visual alerts and optional warning, alarm and notification sounds. ReefPing derives probe warnings from Apex-configured ranges or user-entered ranges in the ReefPing web interface, and switch warnings from each switch's expected normal state configured in ReefPing. It cannot directly read or display Apex Fusion generated alerts (but can show your Apex programmed alarm outlets).
 - **Share room stats (temp, CO₂, RH).** Monitor the fish room from other ReefPing displays without adding sensor hardware to each one.
-- **Configure and control confidently.** Edit on the touchscreen or via the local browser interface; feed and outlet commands require confirmation. Export/import settings and manually upload firmware updates over Wi-Fi.
+- **Configure and control confidently.** Edit on the touchscreen or via the local browser interface; feed and outlet commands require confirmation. Export/import settings and update the firmware over Wi-Fi.
 
 ## Meaningful names without changing your Apex
 
@@ -90,7 +90,7 @@ Prefer a bigger work space? A PIN-protected setup page does the same from a phon
 
 ### Back up, restore and update over Wi-Fi
 
-Export your ReefPing settings to a file for safekeeping or to make moving a configuration easier. Import a saved settings file from the setup interface instead of rebuilding your layout and preferences from scratch. You can also update the firmware by uploading the appropriate firmware file over your local network—no USB cable needed for routine updates. 
+Export your ReefPing settings to a file for safekeeping or to make moving a configuration easier. Import a saved settings file from the setup interface instead of rebuilding your layout and preferences from scratch. From the panel or the setup page, **Check for update** finds the latest release here and, after you answer Yes on the panel, downloads and installs it. You can also upload a firmware file yourself over your local network. No USB cable is needed for routine updates. 
 
 ## Live probes
 
@@ -249,7 +249,7 @@ Explore the preferences, themes, colours and widget styles on the panel or the w
 - **Apex login:** live readings work without it. Controls, dosing history, Apex alarm ranges and module names need it.
 - **Your network:** setup and room-stats sharing use the local network; the setup page uses plain HTTP, and Wi-Fi and Apex passwords are stored unencrypted on the panel. Shared room stats are accessible to devices on that network when sharing is enabled. Use a network you trust, and factory reset before passing the panel on.
 - **Coverage:** features depend on your Apex model, firmware and modules. It has been tried on one real Apex; COR pumps and Trident NP are untested.
-- **Downloads and updates:** firmware files are on the [Releases](../../releases) page. Upload the correct file manually for an over-the-air update; automatic internet updates are not implemented. The validated 4.3-inch and 7-inch boards use the same firmware image.
+- **Downloads and updates:** firmware files are on the [Releases](../../releases) page. A panel can check for and install the latest release itself (only when you ask; it is new and still being tested), or you can upload the correct file yourself. The validated 4.3-inch and 7-inch boards use the same firmware image.
 
 ## Disclaimer
 
