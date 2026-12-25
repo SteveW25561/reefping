@@ -9,6 +9,7 @@ Which parts apply:
 | 4-inch (4B) | Not supported (can receive shared room stats) | Built-in speaker, nothing to wire |
 | 4.3-inch | 4-pin I²C header | Passive buzzer on the 3-pin **Sensor AD** header |
 | 7-inch | 4-pin I²C header | Passive buzzer on the 3-pin **Sensor AD** header |
+| 7-inch P4 (7B) | 4-pin PH2.0 **I2C** header | Add-on speaker on the speaker header |
 
 ## SCD41 CO₂ / temperature / humidity (4.3-inch and 7-inch)
 
@@ -46,6 +47,15 @@ Notes:
 - Firmware assumes a **low-level-trigger** module (idles HIGH, sounds on LOW pulses). If the buzzer hums or warms while idle, your module is the other polarity.
 - Test with the **Test** buttons in the Sound section of the setup page.
 - Hot-glue the module into its holder in the printed case.
+
+## 7-inch P4
+
+Unplug power before wiring.
+
+- **Speaker:** 8 Ω 2–3 W with a **PH2.0** 2-pin plug, on the speaker header. Never use the smaller 1.25 mm **battery** socket.
+- **SCD40 / SCD41 sensor (optional):** the 4-pin header labelled **I2C** on the back. The silkscreen beside it reads **SCL, SDA, GND, VCC**: match by these names, not by cable colour. VCC is 3.3 V as shipped; leave the solder pad as it is.
+
+The speaker and sensor have been tried on a bare board; not yet inside the printed case.
 
 ## 4-inch (4B)
 

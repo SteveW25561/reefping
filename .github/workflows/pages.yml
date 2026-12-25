@@ -29,9 +29,9 @@ jobs:
         run: |
           TAG="${TAG_IN:-$(gh release view --json tagName -q .tagName)}"
           echo "Publishing $TAG"
-          mkdir -p site/fw/4in site/fw/7in dl
+          mkdir -p site/fw/4in site/fw/7in site/fw/7b dl
           gh release download "$TAG" -D dl
-          for v in 4in 7in; do
+          for v in 4in 7in 7b; do
             for f in bootloader partitions boot_app0; do cp "dl/$v-$f.bin" "site/fw/$v/$f.bin"; done
             cp dl/Reefping-$v-*.bin "site/fw/$v/app.bin"
           done

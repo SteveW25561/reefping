@@ -1,0 +1,28 @@
+{
+  "name": "ReefPing 7B",
+  "version": "__VERSION__",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        {
+          "path": "fw/7b/bootloader.bin",
+          "offset": 8192
+        },
+        {
+          "path": "fw/7b/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "fw/7b/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "fw/7b/app.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

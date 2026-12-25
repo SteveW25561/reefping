@@ -29,6 +29,18 @@ The 4.3-inch and 7-inch boards have two USB-C ports. Power the board and flash i
 7. 4.3-inch: press the front frame on until it clicks.
 8. Flash the firmware ([flashing guide](flashing.md)) and run first-time setup.
 
+## 7-inch P4 steps
+
+The case is new and has not been printed or fit-checked yet ([3d-prints](../3d-prints/README.md)).
+
+1. Flash the firmware first ([flashing guide](flashing.md)) and check the screen and Wi-Fi, so any problem shows before the board is cased.
+2. Unplug. Change the speaker's plug to PH2.0, then glue the speaker into its pocket.
+3. Optional CO₂ sensor: put it in the compartment, lead in the side slot, and press the lid on.
+4. Plug the speaker and sensor into the board ([wiring](wiring.md#7-inch-p4)).
+5. Case B: screw the panel USB-C socket into the case underside and plug its right-angle end into the lower USB-C port.
+6. **Set the board's power switch to ON.**
+7. Slide the board in from the front, fit the four M2.5 × 8 screws from the back, and press the front frame on.
+
 ## 4-inch steps
 
 1. Print the case back and ribbon stand.

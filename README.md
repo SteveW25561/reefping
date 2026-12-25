@@ -4,7 +4,7 @@
 
 **Your reef at a glance. Your Apex at your fingertips.**
 
-ReefPing is a dedicated touchscreen dashboard for your Neptune Apex aquarium controller, available for 4-inch, 4.3-inch and 7-inch displays. See live water parameters, equipment status and ReefPing's own warnings at a glance—without opening your phone.
+ReefPing is a dedicated touchscreen dashboard for your Neptune Apex aquarium controller, available for 4-inch, 4.3-inch and 7-inch displays, including a higher-resolution 7-inch (ESP32-P4, 1024×600). See live water parameters, equipment status and ReefPing's own warnings at a glance—without opening your phone.
 
 Apex names and raw OPEN/CLOSED switch states can be difficult to interpret. ReefPing lets you give outlets, switches and feeds meaningful names and define what *normal* means for each switch: **green is OK, red needs attention**, whether normal is open or closed. It displays your Apex data without renaming devices or changing their programming.
 
@@ -190,8 +190,9 @@ ReefPing's touchscreen experience spans three sizes, with layouts tailored to th
 | **4-inch square** — Waveshare ESP32-S3-Touch-LCD-4B | 480×480 | Dedicated 4-inch layout, built-in speaker. [4-inch firmware](https://github.com/SteveW25561/reefping/releases) (`Reefping-4in-*.bin`) |
 | **4.3-inch wide** — Waveshare ESP32-S3-Touch-LCD-4.3 | 800×480 | Same firmware and UI as the 7-inch screen, with CO₂ sensor and buzzer. [Shared 4.3-/7-inch firmware](https://github.com/SteveW25561/reefping/releases) (`Reefping-7in-*.bin`) |
 | **7-inch wide** — Waveshare ESP32-S3-Touch-LCD-7 | 800×480 | Full-size wide layout, with CO₂ sensor and buzzer. [Shared 4.3-/7-inch firmware](https://github.com/SteveW25561/reefping/releases) (`Reefping-7in-*.bin`) |
+| **7-inch P4** — Waveshare ESP32-P4-WIFI6-Touch-LCD-7B ([amazon.com](https://www.amazon.com/dp/B0HND1VRKR) · [amazon.ca](https://www.amazon.ca/dp/B0HND1VRKR)) | 1024×600 | The wide layout drawn sharper, with sound through an add-on [speaker](bom/BOM.md#7-inch-p4-1024600) and an optional CO₂ sensor. [Its own firmware](https://github.com/SteveW25561/reefping/releases) (`Reefping-7b-*.bin`) |
 
-The 4.3-inch and 7-inch displays use **identical firmware and code**: both are 800×480, and the difference is physical screen size. Both have been validated on real hardware. The 4-inch has its own square-screen layout and firmware, also running on a validated physical board.
+The 4.3-inch and 7-inch displays use **identical firmware and code**: both are 800×480, and the difference is physical screen size. Both have been validated on real hardware. The 4-inch has its own square-screen layout and firmware, also running on a validated physical board. The 7-inch P4 is a different board from the other 7-inch one, with its own firmware; it has been run on one real board and is newer and less proven than the others. Check the model name on your board.
 
 <p align="center">
   <img src="docs/images/marketing/7in/home.png" width="61%" alt="Home page on the 7-inch 800×480 display">
@@ -209,7 +210,7 @@ ReefPing includes **3D-printable enclosures** for wall mounting or desktop place
 
 - **Splash-conscious construction.** Front frames, internal splash guards/baffles, sheltered openings and purpose-designed vents help reduce the chance of incidental water reaching the electronics.
 - **Airflow and sound where needed.** A CO₂ sensor must sample room air and a buzzer must let sound out, so the designs deliberately include vents and openings. Baffles and indirect vent paths help shield them, but cannot seal them.
-- **Printed and fit-checked** against real 4-inch, 4.3-inch and 7-inch boards, with the CO₂ sensor and buzzer fitted on the 4.3-inch and 7-inch builds. Files are in [`3d-prints/`](3d-prints/README.md), with editable CAD alongside.
+- **Printed and fit-checked** against real 4-inch, 4.3-inch and 7-inch boards, with the CO₂ sensor and buzzer fitted on the 4.3-inch and 7-inch builds. The **7-inch P4 case and stand are new: designed in CAD, not yet printed or fit-checked.** Files are in [`3d-prints/`](3d-prints/README.md), with editable CAD alongside.
 
 **These enclosures are splash-risk-reduction designs, not waterproof or water-resistant-rated housings.** They cannot eliminate the risk of water ingress. Position the display away from direct sprays, leaks, salt creep and condensation, and follow appropriate electrical precautions.
 
@@ -245,7 +246,7 @@ Explore the preferences, themes, colours and widget styles on the panel or the w
   - **Probes (such as temperature and pH):** ReefPing compares readings against ranges configured in Apex or user-entered ranges set in the **ReefPing web interface**.
   - **Switches:** ReefPing compares OPEN/CLOSED readings against the **normal state you define in ReefPing**. Switch warnings are not based on Apex switch programming.
 - **Not a safety device.** ReefPing's independently derived warnings do not replace Apex alarms, notifications, programming or failsafes.
-- **Alerts are local.** Visual warnings and optional sounds appear on the panel, not on phones. The 4-inch has a speaker; wider-screen boards use an [add-on buzzer](docs/wiring.md#buzzer-43-inch-and-7-inch).
+- **Alerts are local.** Visual warnings and optional sounds appear on the panel, not on phones. The 4-inch has a speaker, the 7-inch P4 takes an add-on speaker, and the 4.3- and 7-inch S3 boards use an [add-on buzzer](docs/wiring.md#buzzer-43-inch-and-7-inch).
 - **Apex login:** live readings work without it. Controls, dosing history, Apex alarm ranges and module names need it.
 - **Your network:** setup and room-stats sharing use the local network; the setup page uses plain HTTP, and Wi-Fi and Apex passwords are stored unencrypted on the panel. Shared room stats are accessible to devices on that network when sharing is enabled. Use a network you trust, and factory reset before passing the panel on.
 - **Coverage:** features depend on your Apex model, firmware and modules. It has been tried on one real Apex; COR pumps and Trident NP are untested.

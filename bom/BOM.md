@@ -40,6 +40,21 @@ No buzzer needed: the board has a built-in speaker. The 4-inch firmware does not
 | USB-C cable and 5 V power supply | 1 | See the USB note below |
 | Printed case | – | [`3d-prints/7-inch`](../3d-prints/7-inch) |
 
+## 7-inch P4 (1024×600)
+
+| Item | Qty | Notes |
+|---|---|---|
+| Waveshare ESP32-P4-WIFI6 7inch Display Development Board, 1024×600 (ESP32-P4-WIFI6-Touch-LCD-7B) | 1 | [amazon.com](https://www.amazon.com/dp/B0HND1VRKR) · [amazon.ca](https://www.amazon.ca/dp/B0HND1VRKR) |
+| Speaker, 8 Ω 2–3 W | 1 | [amazon.com](https://www.amazon.com/dp/B0D7S8FFKY) · [amazon.ca](https://www.amazon.ca/dp/B0D7S8FFKY). **Change its plug to a PH2.0 2-pin connector.** The case pocket takes a speaker up to 40 × 28 × 7 mm: check before you print |
+| SCD40 / SCD41 CO₂ sensor module | 1 | Optional. [amazon.ca](https://www.amazon.ca/dp/B0HPBDRVYV) |
+| Ultra-thin USB-C right-angle male to female panel-mount screw cable, 30 cm | 1 | **Case B only (optional).** [amazon.com](https://www.amazon.com/dp/B0FQNPK1SQ) · [amazon.ca](https://www.amazon.ca/dp/B0FQNPK1SQ) |
+| M2.5 × 8 pan or socket head screws | 4 | Hold the board in the case |
+| Hot glue | – | Holds the speaker |
+| USB-C cable and 5 V power supply | 1 | See the USB note below |
+| Printed case, front frame, sensor lid and stand | – | [`3d-prints/7-inch-7B`](../3d-prints/7-inch-7B) |
+
+**Never plug a speaker into the battery socket** (the smaller 1.25 mm one).
+
 ## Future option: VOC sensor (not yet built)
 
 | Item | Notes |
@@ -49,7 +64,8 @@ No buzzer needed: the board has a built-in speaker. The 4-inch firmware does not
 ## Connections
 
 - **CO₂ sensor:** the board's 4-pin **I²C** header.
-- **Buzzer:** the board's 3-pin **Sensor AD** header.
+- **Buzzer (4.3- and 7-inch):** the board's 3-pin **Sensor AD** header.
+- **Speaker (7-inch P4):** the board's speaker header.
 
 Details in the [wiring guide](../docs/wiring.md).
 
