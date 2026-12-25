@@ -32,7 +32,7 @@ What they are (flash offsets; on the ESP32-P4 (7B) the bootloader goes at `0x200
 
 ## A. Update an existing ReefPing panel over Wi-Fi (easiest)
 
-**Panel already on RC72 or newer (or any build with a Check for update button):** on the panel open **Settings** and tap **Check for update** (or use the same button on the setup page), then answer **Yes** on the panel. The panel downloads the latest release from this repository, checks its signature and installs it. The screen is dark for about a minute and alarms are not watched during that time. If anything fails, the old firmware stays. Settings are kept.
+**Panel already on RC71 or newer (or any build with a Check for update button):** on the panel open **Settings** and tap **Check for update** (or use the same button on the setup page), then answer **Yes** on the panel. The panel downloads the latest release from this repository, checks its signature and installs it. The screen is dark for about a minute and alarms are not watched during that time. If anything fails, the old firmware stays. Settings are kept.
 
 **Older panel (RC65 or earlier), or no internet:** upload the file once, as below.
 
