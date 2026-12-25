@@ -1,6 +1,6 @@
 # Flashing Guide
 
-Current release: **RC72** (`v0.9.15-rc72`). Download files from the [Releases](../../releases) page, or flash straight from your browser (Option 1 below).
+Current release: **RC73** (`v0.9.15-rc73`). Download files from the [Releases](../../releases) page, or flash straight from your browser (Option 1 below).
 
 > Use the files for **your** board. Release files are prefixed `4in-`, `7in-` or `7b-` because the boards have different bootloader and partition files. Do not mix them. **`7in-` is for the 800×480 ESP32-S3 boards (4.3-inch and 7-inch); `7b-` is for the 1024×600 ESP32-P4 board (ESP32-P4-WIFI6-Touch-LCD-7B).**
 
@@ -8,15 +8,15 @@ Current release: **RC72** (`v0.9.15-rc72`). Download files from the [Releases](.
 
 | Board | Application | Boot files |
 |---|---|---|
-| 4-inch (ESP32-S3-Touch-LCD-4B) | `Reefping-4in-RC72.bin` | `4in-bootloader.bin`, `4in-partitions.bin`, `4in-boot_app0.bin` |
-| 4.3-inch and 7-inch | `Reefping-7in-RC72.bin` | `7in-bootloader.bin`, `7in-partitions.bin`, `7in-boot_app0.bin` |
-| 7-inch P4 (7B) | `Reefping-7b-RC72.bin` | `7b-bootloader.bin`, `7b-partitions.bin`, `7b-boot_app0.bin` |
+| 4-inch (ESP32-S3-Touch-LCD-4B) | `Reefping-4in-RC73.bin` | `4in-bootloader.bin`, `4in-partitions.bin`, `4in-boot_app0.bin` |
+| 4.3-inch and 7-inch | `Reefping-7in-RC73.bin` | `7in-bootloader.bin`, `7in-partitions.bin`, `7in-boot_app0.bin` |
+| 7-inch P4 (7B) | `Reefping-7b-RC73.bin` | `7b-bootloader.bin`, `7b-partitions.bin`, `7b-boot_app0.bin` |
 
 SHA-256:
 
 | File | 4-inch | 4.3-/7-inch | 7-inch P4 |
 |---|---|---|---|
-| `Reefping-*-RC72.bin` | `3639a49d4812d44bfa8e20525bc22958309ace824490d0f1f674e10e7ec50e35` | `66ff2f34beabf40780b2384ddaab67267342fdf7416464c7d02e27cb502ff4a1` | `4cd3e464bc8fad95dbeb83bd0013f91c6365f88f1051811508392e3805b5d690` |
+| `Reefping-*-RC73.bin` | `76befec835f9509a25b196f699d22e95fba19e68f856c960ff28b78548291d2a` | `69d4a368decc836ad7b83adeb92256eeda1222c0c3e30b76788b1e9a35488309` | `955e8042a44a3c9b0870ba2c8584c186558f0c1fe2d262f89adcd8d44a761318` |
 | `*-bootloader.bin` | `12c9a10fef2d95a3f6d74dc6089fa8fedc51a77a487be834c9207b8c687b8761` | `841b874f41f0561e700fb7c0995cc9ff2102fa759cfdf7e249b749a867362418` | `1846dc869f93f13a7388f29d51adc7061b02c4d3bd5e3cd7079aa828ae2c5399` |
 | `*-partitions.bin` | `ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9` | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` | `b5d6fdb00348e35204835a9fabba71c6207e131316d1cfc7a047a3b98622108c` |
 | `*-boot_app0.bin` | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
@@ -37,7 +37,7 @@ What they are (flash offsets; on the ESP32-P4 (7B) the bootloader goes at `0x200
 **Older panel (RC65 or earlier), or no internet:** upload the file once, as below.
 
 1. Open the panel's setup page in a browser (scan the QR code on the panel's Settings screen).
-2. Use **Firmware update** and upload the single matching `Reefping-*-RC72.bin`.
+2. Use **Firmware update** and upload the single matching `Reefping-*-RC73.bin`.
 3. The panel writes the inactive slot and reboots into it. Settings are kept.
 
 ## B. First-time install on a new board (USB)
@@ -50,7 +50,7 @@ A new board needs **all four files** written at their offsets. Put the four file
 | `7b-bootloader.bin` (ESP32-P4 only) | `0x2000` |
 | `4in-` / `7in-` / `7b-partitions.bin` | `0x8000` |
 | `4in-` / `7in-` / `7b-boot_app0.bin` | `0xe000` |
-| `Reefping-4in-`, `7in-` or `7b-RC72.bin` | `0x10000` |
+| `Reefping-4in-`, `7in-` or `7b-RC73.bin` | `0x10000` |
 
 USB port: 4-inch, either port works. 4.3-inch, use the top (UART) port. 7-inch, use the UART1 port. 7B, use the USB-to-UART port (try the other USB-C port if none appears).
 
@@ -80,17 +80,17 @@ From the folder with your files, replacing `<PORT>`:
 
 **4-inch**
 ```bash
-esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 4in-bootloader.bin 0x8000 4in-partitions.bin 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC72.bin
+esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 4in-bootloader.bin 0x8000 4in-partitions.bin 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC73.bin
 ```
 
 **4.3-inch and 7-inch**
 ```bash
-esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 7in-bootloader.bin 0x8000 7in-partitions.bin 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC72.bin
+esptool --chip esp32s3 --port <PORT> --baud 460800 write_flash 0x0 7in-bootloader.bin 0x8000 7in-partitions.bin 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC73.bin
 ```
 
 **7-inch P4 (7B)** (needs esptool 5 or newer; note `esp32p4`, the `0x2000` bootloader, and no faster than 460800 baud)
 ```bash
-esptool --chip esp32p4 --port <PORT> --baud 460800 write_flash 0x2000 7b-bootloader.bin 0x8000 7b-partitions.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC72.bin
+esptool --chip esp32p4 --port <PORT> --baud 460800 write_flash 0x2000 7b-bootloader.bin 0x8000 7b-partitions.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC73.bin
 ```
 
 Older esptool versions use the command name `esptool.py`. If flashing fails, drop `--baud 460800`. Success shows `Hash of data verified.` for each region. On Linux you may need `sudo usermod -aG dialout $USER` and a re-login.
@@ -104,17 +104,17 @@ Older esptool versions use the command name `esptool.py`. If flashing fails, dro
 
 **4-inch**
 ```powershell
-esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 4in-bootloader.bin 0x8000 4in-partitions.bin 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC72.bin
+esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 4in-bootloader.bin 0x8000 4in-partitions.bin 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC73.bin
 ```
 
 **4.3-inch and 7-inch**
 ```powershell
-esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 7in-bootloader.bin 0x8000 7in-partitions.bin 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC72.bin
+esptool --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 7in-bootloader.bin 0x8000 7in-partitions.bin 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC73.bin
 ```
 
 **7-inch P4 (7B)**
 ```powershell
-esptool --chip esp32p4 --port COM5 --baud 460800 write_flash 0x2000 7b-bootloader.bin 0x8000 7b-partitions.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC72.bin
+esptool --chip esp32p4 --port COM5 --baud 460800 write_flash 0x2000 7b-bootloader.bin 0x8000 7b-partitions.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC73.bin
 ```
 
 Windows users who prefer a GUI can use Espressif's **Flash Download Tool** (ESP32-S3, Develop mode): add the four files at the offsets above, select the COM port and click Start.
@@ -125,17 +125,17 @@ A board that was updated over the air may be booting from its second slot and wi
 
 **4-inch**
 ```bash
-esptool --chip esp32s3 --port <PORT> --baud 115200 write_flash 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC72.bin
+esptool --chip esp32s3 --port <PORT> --baud 115200 write_flash 0xe000 4in-boot_app0.bin 0x10000 Reefping-4in-RC73.bin
 ```
 
 **4.3-inch and 7-inch**
 ```bash
-esptool --chip esp32s3 --port <PORT> --baud 115200 write_flash 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC72.bin
+esptool --chip esp32s3 --port <PORT> --baud 115200 write_flash 0xe000 7in-boot_app0.bin 0x10000 Reefping-7in-RC73.bin
 ```
 
 **7-inch P4 (7B)** (write the bootloader too, so it matches the app)
 ```bash
-esptool --chip esp32p4 --port <PORT> --baud 115200 write_flash 0x2000 7b-bootloader.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC72.bin
+esptool --chip esp32p4 --port <PORT> --baud 115200 write_flash 0x2000 7b-bootloader.bin 0xe000 7b-boot_app0.bin 0x10000 Reefping-7b-RC73.bin
 ```
 
 ## First-time setup
